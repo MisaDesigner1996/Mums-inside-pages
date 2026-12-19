@@ -1,0 +1,6 @@
+{
+  "name": "Mums in Bahrain - Skywalk Cafe",
+  "description": "Skywalk Cafe inside page on Mums in Bahrain featuring Marriott Executive Apartments dining details while preserving the site header, sidebar, bottom sections, and footer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

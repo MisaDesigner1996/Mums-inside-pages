@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Lato", Arial, sans-serif;
+  --color-mib-lime: #a3cd39;
+  --color-mib-lime-dark: #8ab327;
+  --color-mib-mint: #ddf1e5;
+  --color-mib-crimson: #cd0f41;
+  --color-mib-crimson-dark: #b10633;
+  --color-mib-coral: #f05b5b;
+  --color-mib-teal: #18aea4;
+  --color-mib-olive: #75a428;
+  --color-mib-orange: #f15d0b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #ddf1e5;
+    color: #555555;
+    font-family: "Lato", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-condensed {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.font-body {
+  font-family: "Lato", Arial, sans-serif;
+}
