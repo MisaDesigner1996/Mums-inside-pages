@@ -38,11 +38,6 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const purpleCardVenues = useMemo(
-    () => FAMILY_DINING_VENUES.filter((v) => Boolean(v.purpleCardOffer)),
-    []
-  );
-
   const filteredVenues = useMemo(() => {
     const q = query.trim().toLowerCase();
     return FAMILY_DINING_VENUES.filter((venue) => {
@@ -74,8 +69,6 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
       return searchable.includes(q);
     });
   }, [activeFilter, query]);
-
-  const showFeaturedStrip = activeFilter === 'all' && !query.trim();
 
   const handleCopyPhone = async (venue: DiningVenue, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -219,19 +212,6 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                     Enjoy a family meal at Bahraini fun restaurants, where children can eat from specially created kids menus, take part in fun activities and visit nearby top attractions.
                   </p>
                 </div>
-
-                {/* Quiet Unboxed Directory Facts */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#6d7880] shrink-0 tabular-nums">
-                  <span>{FAMILY_DINING_VENUES.length} Venues</span>
-                  <span aria-hidden="true" className="text-[#c5cdd1]">
-                    ·
-                  </span>
-                  <span>{purpleCardVenues.length} Purple Card Offers</span>
-                  <span aria-hidden="true" className="text-[#c5cdd1]">
-                    ·
-                  </span>
-                  <span>Bahrain</span>
-                </div>
               </div>
 
               {/* Search, Filter Tabs, and View Mode Toolbar */}
@@ -337,71 +317,8 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
               </div>
             </header>
 
-            {/* Featured Purple Card Member Offers Strip */}
-            {showFeaturedStrip && (
-              <section aria-label="Purple Card Member Offers" className="pt-7 pb-8 border-b border-[#e8ecee]">
-                <div className="flex items-baseline justify-between gap-4 mb-4">
-                  <h2 className="font-condensed text-[23px] font-semibold text-[#2a3338] tracking-[0.01em]">
-                    Purple Card Member Offers
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setActiveFilter('purple-card')}
-                    className="text-[13px] text-[#9d2d6d] hover:underline whitespace-nowrap shrink-0"
-                  >
-                    Filter offers
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-                  {purpleCardVenues.map((venue) => (
-                    <button
-                      key={venue.id}
-                      type="button"
-                      onClick={() => handleVenueClick(venue)}
-                      className="text-left flex flex-col border border-[#e6eaec] bg-[#fafcfb] hover:border-[#a3cd39] hover:bg-white p-5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3cd39]"
-                    >
-                      <div className="flex items-center justify-between gap-2 text-[12px] text-[#6d7880]">
-                        <span>{venue.cuisine}</span>
-                        <img
-                          src="/assets/mib/purple_card_icon.png"
-                          alt=""
-                          aria-hidden="true"
-                          className="w-[22px] h-[16px] object-contain shrink-0"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <h3 className="mt-2 font-condensed text-[22px] font-medium text-[#222a2f] leading-[1.16]">
-                        {venue.name}
-                      </h3>
-                      <p
-                        className={`mt-1.5 text-[13.5px] font-semibold ${
-                          venue.purpleCardColor === 'blue' ? 'text-[#2e6ea8]' : 'text-[#9d2d6d]'
-                        }`}
-                      >
-                        {venue.purpleCardOffer}
-                      </p>
-                      <p className="mt-2.5 text-[13px] leading-[1.58] text-[#5c676e] line-clamp-2 flex-1">
-                        {venue.description}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Complete Redesigned Directory: Nicole's through Skywalk Cafe */}
+            {/* Family Dining Directory: Nicole's through Skywalk Cafe */}
             <section aria-label="Family Dining directory" className="pt-7">
-              <div className="flex items-baseline justify-between gap-4 mb-5">
-                <h2 className="font-condensed text-[23px] font-semibold text-[#2a3338] tracking-[0.01em]">
-                  {activeFilter === 'all' && !query.trim()
-                    ? 'All Family Dining Venues'
-                    : 'Matching Venues'}
-                </h2>
-                <span className="text-[12.5px] text-[#7a858c]">
-                  Select any restaurant for details &amp; contact options
-                </span>
-              </div>
 
               {filteredVenues.length === 0 ? (
                 <div className="border border-[#e6eaec] bg-[#fafcfb] px-6 py-12 text-center">
@@ -418,10 +335,10 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                 </div>
               ) : viewMode === 'grid' ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                  {filteredVenues.map((venue, idx) => {
+                  {filteredVenues.map((venue) => {
                     const metaItems = [
-                      venue.cuisine,
-                      venue.location,
+                      venue.cuisine ? `Cuisine: ${venue.cuisine}` : null,
+                      venue.location ? `Location: ${venue.location}` : null,
                     ].filter(Boolean);
                     const hasContact = Boolean(venue.contact || venue.website);
 
@@ -431,34 +348,30 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                         id={venue.id === 'skywalk-cafe' ? 'skywalk-cafe-entry' : undefined}
                         className="group flex flex-col border border-[#e5eaec] bg-white hover:border-[#b7c4c9] transition-colors p-5"
                       >
-                        {/* Top subtle metadata & index */}
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-center gap-3 min-w-0">
-                            <img
-                              src="/assets/mib/skywalk_icon.png"
-                              alt=""
-                              aria-hidden="true"
-                              className="w-[34px] h-[34px] shrink-0 object-contain"
-                              referrerPolicy="no-referrer"
-                            />
-                            <div className="min-w-0">
-                              <div className="text-[12px] text-[#758087] truncate">
-                                {metaItems.length > 0 ? metaItems.join(' · ') : 'Family Dining'}
+                        <div className="flex items-start gap-3">
+                          <img
+                            src="/assets/mib/skywalk_icon.png"
+                            alt=""
+                            aria-hidden="true"
+                            className="w-[34px] h-[34px] shrink-0 object-contain mt-0.5"
+                            referrerPolicy="no-referrer"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <h3 className="font-condensed text-[23px] font-medium text-[#222a2f] leading-[1.14] group-hover:text-[#cd0f41] transition-colors">
+                              <button
+                                type="button"
+                                onClick={() => handleVenueClick(venue)}
+                                className="text-left focus:outline-none focus-visible:underline"
+                              >
+                                {venue.name}
+                              </button>
+                            </h3>
+                            {metaItems.length > 0 && (
+                              <div className="mt-1 text-[12px] italic text-[#6d7880] truncate">
+                                {metaItems.join(' · ')}
                               </div>
-                              <h3 className="font-condensed text-[23px] font-medium text-[#222a2f] leading-[1.14] group-hover:text-[#cd0f41] transition-colors">
-                                <button
-                                  type="button"
-                                  onClick={() => handleVenueClick(venue)}
-                                  className="text-left focus:outline-none focus-visible:underline"
-                                >
-                                  {venue.name}
-                                </button>
-                              </h3>
-                            </div>
+                            )}
                           </div>
-                          <span className="text-[12px] text-[#aeb7bc] tabular-nums shrink-0 pt-0.5">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
                         </div>
 
                         {/* Purple Card Offer Line (unboxed, clean) */}
@@ -567,16 +480,13 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
               ) : (
                 /* Clean Modern Directory List View */
                 <div className="border-t border-[#e5eaec] divide-y divide-[#e5eaec]">
-                  {filteredVenues.map((venue, idx) => (
+                  {filteredVenues.map((venue) => (
                     <article
                       key={venue.id}
                       id={venue.id === 'skywalk-cafe' ? 'skywalk-cafe-entry' : undefined}
                       className="py-5 px-2 hover:bg-[#f9fbfa] transition-colors flex flex-col lg:flex-row lg:items-start gap-4"
                     >
-                      <div className="flex items-start gap-3 lg:w-[300px] shrink-0">
-                        <span className="text-[12px] text-[#aeb7bc] tabular-nums pt-2 w-5 shrink-0">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
+                      <div className="flex items-start gap-3 lg:w-[290px] shrink-0">
                         <img
                           src="/assets/mib/skywalk_icon.png"
                           alt=""
@@ -594,9 +504,16 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                               {venue.name}
                             </button>
                           </h3>
-                          <p className="mt-1 text-[12.5px] text-[#758087]">
-                            {[venue.cuisine, venue.location].filter(Boolean).join(' · ') || 'Family Dining'}
-                          </p>
+                          {(venue.cuisine || venue.location) && (
+                            <p className="mt-1 text-[12.5px] italic text-[#6d7880]">
+                              {[
+                                venue.cuisine ? `Cuisine: ${venue.cuisine}` : null,
+                                venue.location ? `Location: ${venue.location}` : null,
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </p>
+                          )}
                           {venue.purpleCardOffer && (
                             <p
                               className={`mt-1 inline-flex items-center gap-1.5 text-[12.5px] font-medium ${
@@ -643,7 +560,7 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                       </div>
 
                       <div className="flex lg:flex-col items-center lg:items-end justify-between gap-2 pl-8 lg:pl-0 lg:w-[130px] shrink-0">
-                        {venue.contact ? (
+                        {venue.contact && (
                           <a
                             href={`tel:+973${venue.contact}`}
                             className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#3b454c] hover:text-[#cd0f41] tabular-nums whitespace-nowrap"
@@ -651,8 +568,6 @@ export function SkywalkCafeSection({ onAction }: SkywalkCafeSectionProps) {
                             <Phone className="w-3.5 h-3.5 text-[#a3cd39]" />
                             <span>{venue.contact}</span>
                           </a>
-                        ) : (
-                          <span className="text-[12.5px] text-[#9aa4aa]">Info listing</span>
                         )}
                         <button
                           type="button"
